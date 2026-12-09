@@ -3,7 +3,7 @@
     "scripts": {
         "dev": "axle run start:dev",
         "build": "axle run build",
-        "lint": "axle run lint",
-        "test": "axle run test"
+        "test": "axle run test",
+        "lint": "axle run lint"
     }
 }
