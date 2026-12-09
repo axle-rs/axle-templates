@@ -1,0 +1,65 @@
+# Axle templates
+
+The templates [`axle create`](https://axlers.dev/docs/reference/create/) and `pnpm create axle` start new monorepos from.
+
+```sh
+pnpm create axle
+```
+
+| Template        | Kind       | What's inside                                                      |
+| --------------- | ---------- | ------------------------------------------------------------------ |
+| `next-express`  | Full-stack | A Next.js app in `apps/web` and an Express API in `apps/api`       |
+| `react-express` | Full-stack | A React app on Vite in `apps/web` and an Express API in `apps/api` |
+| `next`          | Frontend   | A Next.js app with Tailwind CSS                                    |
+| `react`         | Frontend   | A React app on Vite, in TypeScript                                 |
+| `vue`           | Frontend   | A Vue app on Vite with Vue Router, Pinia and Vitest                |
+| `nuxt`          | Frontend   | A Nuxt app                                                         |
+| `angular`       | Frontend   | An Angular app with Vitest                                         |
+| `sveltekit`     | Frontend   | A SvelteKit app in TypeScript                                      |
+| `astro`         | Frontend   | An Astro site                                                      |
+| `react-router`  | Frontend   | A React Router app with server rendering and Tailwind CSS          |
+| `express`       | Backend    | An Express API                                                     |
+| `nestjs`        | Backend    | A NestJS API with Vitest                                           |
+| `expo`          | Mobile     | A React Native app with Expo Router                                |
+| `library`       | Library    | A TypeScript package built with tsdown and tested with Vitest      |
+| `empty`         | Empty      | Just the workspace, ready for your own packages                    |
+
+## How a template is made
+
+Each app is what its framework's own tool creates with its default answers: `create-next-app`, `create-vite`, `create-vue`, `create-nuxt`, the Angular CLI, `sv create`, `create-astro`, `create-react-router`, `express-generator`, the Nest CLI, `create-expo-app` and `create-tsdown`. They're left as those tools wrote them, without the agent instructions some of them add, with these exceptions:
+
+- The Express API's dependencies are raised to their current versions, since `express-generator` still writes Express 4.16, and it gets a `dev` script that restarts it when a file changes.
+- The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
+- The library is named `lib`, without the placeholder author and links `create-tsdown` writes, nor its release scripts.
+- The Express API prints `Listening on` with `console.log` instead of the `debug` package, so `axle run dev` knows when it's ready.
+- The NestJS API leaves out `@nestjs/observe`, a hosted service that needs an account.
+- Scripts share names across templates: `dev` serves an app, `typecheck` checks types and `test` runs the tests, so `axle run typecheck` covers every app that has it.
+- TypeScript is held at 6.0, the newest version typescript-eslint supports.
+
+Around the apps, each template adds only the workspace:
+
+- `package.json`, whose scripts run each task through Axle
+- `pnpm-workspace.yaml`, which `axle create` turns into the `workspaces` field for npm, Yarn, Bun, nub and aube
+- config packages in `packages/` with the TypeScript and lint settings every project extends, and each app's small config files that extend them; `axle create` keeps the ones for the linter and formatter you choose
+- `.gitignore` and a `README.md`, in which `axle create` fills in the name and the package manager's commands
+
+`axle create` writes `axle.toml` itself, with the plugins `templates.json` lists.
+
+`templates.json` lists the templates in the order `axle create` offers them, with the official Axle plugins each one gets. The [templates page](https://axlers.dev/docs/getting-started/templates/) describes them for people using them.
+
+## Adding a template
+
+1. Create the app with its framework's tool, under `apps/` or `packages/` in a new folder named after the template, without installing anything.
+2. Add the workspace files and the config packages, following another template, and point the app's config files at the config packages.
+3. List it in `templates.json` and in the table above.
+4. Try it with a local folder in place of this repository, for each package manager:
+
+    ```sh
+    AXLE_TEMPLATES=path/to/axle-templates axle create try-it --template <name> --pm pnpm
+    ```
+
+The **Test** workflow creates every template with every package manager, then runs its tasks twice, checking the second run comes from the cache.
+
+## License
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.

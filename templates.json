@@ -1,0 +1,145 @@
+{
+    "templates": [
+        {
+            "name": "next-express",
+            "title": "Next.js + Express",
+            "kind": "full-stack",
+            "description": "A Next.js app and an Express API",
+            "plugins": [
+                "next",
+                "react"
+            ]
+        },
+        {
+            "name": "react-express",
+            "title": "React + Express",
+            "kind": "full-stack",
+            "description": "A React app on Vite and an Express API",
+            "plugins": [
+                "react",
+                "vite"
+            ]
+        },
+        {
+            "name": "next",
+            "title": "Next.js",
+            "kind": "frontend",
+            "description": "A Next.js app with Tailwind CSS",
+            "plugins": [
+                "next",
+                "react"
+            ]
+        },
+        {
+            "name": "react",
+            "title": "React",
+            "kind": "frontend",
+            "description": "A React app on Vite, in TypeScript",
+            "plugins": [
+                "react",
+                "vite"
+            ]
+        },
+        {
+            "name": "vue",
+            "title": "Vue",
+            "kind": "frontend",
+            "description": "A Vue app on Vite with Vue Router, Pinia and Vitest",
+            "plugins": [
+                "vite",
+                "vitest",
+                "vue"
+            ]
+        },
+        {
+            "name": "nuxt",
+            "title": "Nuxt",
+            "kind": "frontend",
+            "description": "A Nuxt app",
+            "plugins": [
+                "nuxt",
+                "vue"
+            ]
+        },
+        {
+            "name": "angular",
+            "title": "Angular",
+            "kind": "frontend",
+            "description": "An Angular app with Vitest",
+            "plugins": [
+                "angular"
+            ]
+        },
+        {
+            "name": "sveltekit",
+            "title": "SvelteKit",
+            "kind": "frontend",
+            "description": "A SvelteKit app in TypeScript",
+            "plugins": [
+                "svelte"
+            ]
+        },
+        {
+            "name": "astro",
+            "title": "Astro",
+            "kind": "frontend",
+            "description": "An Astro site",
+            "plugins": [
+                "astro"
+            ]
+        },
+        {
+            "name": "react-router",
+            "title": "React Router",
+            "kind": "frontend",
+            "description": "A React Router app with server rendering and Tailwind CSS",
+            "plugins": [
+                "react",
+                "react-router"
+            ]
+        },
+        {
+            "name": "express",
+            "title": "Express",
+            "kind": "backend",
+            "description": "An Express API",
+            "plugins": []
+        },
+        {
+            "name": "nestjs",
+            "title": "NestJS",
+            "kind": "backend",
+            "description": "A NestJS API with Vitest",
+            "plugins": [
+                "nestjs",
+                "vitest"
+            ]
+        },
+        {
+            "name": "expo",
+            "title": "Expo",
+            "kind": "mobile",
+            "description": "A React Native app with Expo Router",
+            "plugins": [
+                "react-native"
+            ]
+        },
+        {
+            "name": "library",
+            "title": "TypeScript library",
+            "kind": "library",
+            "description": "A package built with tsdown and tested with Vitest",
+            "plugins": [
+                "tsdown",
+                "vitest"
+            ]
+        },
+        {
+            "name": "empty",
+            "title": "Empty",
+            "kind": "empty",
+            "description": "Just the workspace, ready for your own packages",
+            "plugins": []
+        }
+    ]
+}

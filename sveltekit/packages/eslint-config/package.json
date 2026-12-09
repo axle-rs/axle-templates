@@ -1,0 +1,21 @@
+{
+    "name": "@repo/eslint-config",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./base.mjs",
+        "./javascript": "./javascript.mjs",
+        "./oxlint": "./oxlint.mjs",
+        "./svelte-kit": "./svelte-kit.mjs"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@repo/oxlint-config": "workspace:*",
+        "eslint": "^10.16.0",
+        "eslint-plugin-oxlint": "^1.97.0",
+        "globals": "^17.15.0",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.74.0"
+    }
+}

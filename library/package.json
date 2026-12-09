@@ -1,0 +1,10 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "axle run dev",
+        "build": "axle run build",
+        "test": "axle run test",
+        "typecheck": "axle run typecheck",
+        "lint": "axle run lint"
+    }
+}
