@@ -10,16 +10,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "typecheck": "astro check",
     "lint": "oxlint && eslint ."
   },
   "dependencies": {
     "astro": "^7.4.14"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@repo/eslint-config": "workspace:*",
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "eslint": "^10.16.0",
-    "oxlint": "^1.97.0"
+    "oxlint": "^1.97.0",
+    "typescript": "~6.0.3"
   }
 }
