@@ -3,10 +3,10 @@ import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescri
 import pluginVue from 'eslint-plugin-vue'
 import pluginVitest from '@vitest/eslint-plugin'
 import oxlint from '@repo/eslint-config/oxlint'
-import shared from '@repo/eslint-config'
+import javascript from '@repo/eslint-config/javascript'
 
 export default defineConfigWithVueTs(
-  ...shared,
+  ...javascript,
 
   {
     name: 'app/files-to-lint',
