@@ -14,10 +14,11 @@
             "name": "react-express",
             "title": "React + Express",
             "kind": "full-stack",
-            "description": "A React app on Vite and an Express API",
+            "description": "A React app on Vite and an Express API, served together by the dev proxy",
             "plugins": [
                 "react",
-                "vite"
+                "vite",
+                "vitest"
             ]
         },
         {

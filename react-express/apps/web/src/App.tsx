@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -6,6 +6,14 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [message, setMessage] = useState('Waiting for the API…')
+
+  useEffect(() => {
+    fetch('/api/hello')
+      .then((response) => response.json() as Promise<{ message: string }>)
+      .then((data) => setMessage(data.message))
+      .catch(() => setMessage('The API isn’t running'))
+  }, [])
 
   return (
     <>
@@ -20,6 +28,7 @@ function App() {
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
+          <p>{message}</p>
         </div>
         <button
           type="button"
