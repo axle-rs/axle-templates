@@ -4,20 +4,7 @@ A TypeScript library, bundled with tsdown and tested with Vitest.
 
 ## Development
 
-- Install dependencies:
+Run these from the repository's root:
 
-```bash
-npm install
-```
-
-- Run the unit tests:
-
-```bash
-npm run test
-```
-
-- Build the library:
-
-```bash
-npm run build
-```
+- Run the unit tests: `axle run test --filter lib`
+- Build the library: `axle run build --filter lib`
