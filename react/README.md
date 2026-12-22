@@ -18,6 +18,7 @@ Libraries the apps share go in `packages/` too. `{{axle}} generate package <name
 {{run}} dev
 {{run}} build
 {{run}} lint
+{{run}} test
 ```
 
 Each one runs the task in every package that has it, in dependency order. Axle replays a task from its cache when nothing it reads has changed. See the packages with `{{axle}} graph`, and what a command would run with `{{axle}} run build --dry`.

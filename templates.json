@@ -34,10 +34,11 @@
             "name": "react",
             "title": "React",
             "kind": "frontend",
-            "description": "A React app on Vite, in TypeScript",
+            "description": "A React app on Vite, in TypeScript, with Vitest",
             "plugins": [
                 "react",
-                "vite"
+                "vite",
+                "vitest"
             ]
         },
         {
