@@ -6,23 +6,23 @@ The templates [`axle create`](https://axlers.dev/docs/reference/create/) and `pn
 pnpm create axle
 ```
 
-| Template        | Kind       | What's inside                                                      |
-| --------------- | ---------- | ------------------------------------------------------------------ |
-| `next-express`  | Full-stack | A Next.js app in `apps/web` and an Express API in `apps/api`       |
-| `react-express` | Full-stack | A React app on Vite in `apps/web` and an Express API in `apps/api` |
-| `next`          | Frontend   | A Next.js app with Tailwind CSS                                    |
-| `react`         | Frontend   | A React app on Vite, in TypeScript                                 |
-| `vue`           | Frontend   | A Vue app on Vite with Vue Router, Pinia and Vitest                |
-| `nuxt`          | Frontend   | A Nuxt app                                                         |
-| `angular`       | Frontend   | An Angular app with Vitest                                         |
-| `sveltekit`     | Frontend   | A SvelteKit app in TypeScript                                      |
-| `astro`         | Frontend   | An Astro site                                                      |
-| `react-router`  | Frontend   | A React Router app with server rendering and Tailwind CSS          |
-| `express`       | Backend    | An Express API                                                     |
-| `nestjs`        | Backend    | A NestJS API with Vitest                                           |
-| `expo`          | Mobile     | A React Native app with Expo Router                                |
-| `library`       | Library    | A TypeScript package built with tsdown and tested with Vitest      |
-| `empty`         | Empty      | Just the workspace, ready for your own packages                    |
+| Template        | Kind       | What's inside                                                                                        |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------- |
+| `next-express`  | Full-stack | A Next.js app in `apps/web` and an Express API in `apps/api`                                         |
+| `react-express` | Full-stack | A React app on Vite in `apps/web` and an Express API in `apps/api`, served together by the dev proxy |
+| `next`          | Frontend   | A Next.js app with Tailwind CSS                                                                      |
+| `react`         | Frontend   | A React app on Vite, in TypeScript, with Vitest                                                      |
+| `vue`           | Frontend   | A Vue app on Vite with Vue Router, Pinia and Vitest                                                  |
+| `nuxt`          | Frontend   | A Nuxt app                                                                                           |
+| `angular`       | Frontend   | An Angular app with Vitest                                                                           |
+| `sveltekit`     | Frontend   | A SvelteKit app in TypeScript                                                                        |
+| `astro`         | Frontend   | An Astro site                                                                                        |
+| `react-router`  | Frontend   | A React Router app with server rendering and Tailwind CSS                                            |
+| `express`       | Backend    | An Express API                                                                                       |
+| `nestjs`        | Backend    | A NestJS API with Vitest                                                                             |
+| `expo`          | Mobile     | A React Native app with Expo Router                                                                  |
+| `library`       | Library    | A TypeScript package built with tsdown and tested with Vitest                                        |
+| `empty`         | Empty      | Just the workspace, ready for your own packages                                                      |
 
 ## How a template is made
 
@@ -32,6 +32,8 @@ Each app is what its framework's own tool creates with its default answers: `cre
 - The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
 - The library is named `lib`, without the placeholder author and links `create-tsdown` writes, nor its release scripts.
 - The Express API prints `Listening on` with `console.log` instead of the `debug` package, and its `axle.toml` waits for that line, so `axle run dev` knows when it's ready.
+- The React apps on Vite get Vitest and a first test, which `create-vite` leaves out.
+- In `react-express`, the React app shows a message it fetches from the API, and the template's `axle.toml` serves both apps from one address with the dev proxy.
 - The NestJS API leaves out `@nestjs/observe`, a hosted service that needs an account.
 - Scripts share names across templates: `dev` serves an app, `typecheck` checks types and `test` runs the tests, so `axle run typecheck` covers every app that has it.
 - TypeScript is held at 6.0, the newest version typescript-eslint supports.
