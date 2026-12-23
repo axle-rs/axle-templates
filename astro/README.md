@@ -17,7 +17,7 @@ Libraries the apps share go in `packages/` too. `{{axle}} generate package <name
 ```sh
 {{run}} dev
 {{run}} build
-{{run}} check
+{{run}} typecheck
 {{run}} lint
 ```
 
