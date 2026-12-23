@@ -1,9 +1,5 @@
 node_modules/
 .axle/
-
-.DS_Store
-.env
-/apps/web/.react-router/
-/apps/web/build/
 dist/
 *.log
+.DS_Store
