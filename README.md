@@ -7,8 +7,6 @@
 <p align="center">The templates that <code>axle create</code> starts a new monorepo from.</p>
 
 <p align="center">
-    <a href="https://github.com/axle-rs/axle-templates/actions/workflows/test.yml"><img src="https://github.com/axle-rs/axle-templates/actions/workflows/test.yml/badge.svg" alt="Test"></a>
-    <a href="https://www.npmjs.com/package/create-axle"><img src="https://img.shields.io/npm/v/create-axle?label=create-axle" alt="create-axle on npm"></a>
     <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License"></a>
 </p>
 
