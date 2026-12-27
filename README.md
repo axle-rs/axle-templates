@@ -26,7 +26,9 @@ pnpm create axle
 
 ## How a template is made
 
-Each app is what its framework's own tool creates with its default answers: `create-next-app`, `create-vite`, `create-vue`, `create-nuxt`, the Angular CLI, `sv create`, `create-astro`, `create-react-router`, `express-generator`, the Nest CLI, `create-expo-app` and `create-tsdown`. They're left as those tools wrote them, without the agent instructions some of them add, with these exceptions:
+Each app is what its framework's own tool creates with its default answers: `create-next-app`, `create-vite`, `create-vue`, `create-nuxt`, the Angular CLI, `sv create`, `create-astro`, `create-react-router`, `express-generator`, the Nest CLI, `create-expo-app` and `create-tsdown`. They're left as those tools wrote them, with these exceptions:
+
+- The agent instructions some of the tools add are left out. The Next.js apps keep their `AGENTS.md`, because `next dev` writes it again on every start.
 
 - The Express API's dependencies are raised to their current versions, since `express-generator` still writes Express 4.16, and it gets a `dev` script that restarts it when a file changes.
 - The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
@@ -62,6 +64,10 @@ Around the apps, each template adds only the workspace:
 
 The **Test** workflow creates every template with every package manager, then runs its tasks twice, checking the second run comes from the cache.
 
+## Contributing
+
+[Axle's contributing guide](https://github.com/axle-rs/axle/blob/main/CONTRIBUTING.md) applies here too. Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
-Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.
+The templates are licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option.
