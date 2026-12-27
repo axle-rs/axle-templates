@@ -10,7 +10,7 @@ permissions:
 jobs:
     template:
         name: ${{ matrix.template }} with ${{ matrix.manager }}
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-latest
         timeout-minutes: 30
         strategy:
             fail-fast: false
