@@ -63,3 +63,12 @@ jobs:
                   npx --no axle run $tasks --ui stream
                   npx --no axle run $tasks --ui stream | tee again.txt
                   grep -q "from the cache" again.txt
+
+    passed:
+        name: CI passed
+        if: always()
+        needs: [template]
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false
