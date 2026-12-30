@@ -7,3 +7,41 @@ updates:
       groups:
           actions:
               patterns: ['*']
+
+    - package-ecosystem: npm
+      directories:
+          - /angular
+          - /astro
+          - /empty
+          - /express
+          - /library
+          - /nestjs
+          - /next
+          - /next-express
+          - /nuxt
+          - /react
+          - /react-express
+          - /react-router
+          - /sveltekit
+          - /vue
+      schedule:
+          interval: weekly
+      ignore:
+          - dependency-name: typescript
+      groups:
+          npm:
+              patterns: ['*']
+
+    - package-ecosystem: npm
+      directory: /expo
+      schedule:
+          interval: weekly
+      ignore:
+          - dependency-name: typescript
+          - dependency-name: 'expo*'
+          - dependency-name: '@expo/*'
+          - dependency-name: 'react*'
+          - dependency-name: '@types/react'
+      groups:
+          expo:
+              patterns: ['*']
