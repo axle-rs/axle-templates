@@ -1,3 +1,5 @@
+#:schema ./node_modules/@axle-rs/axle/axle.schema.json
+
 [proxy]
 port = 8080
 routes = { "/" = 5173, "/api" = 3000 }
