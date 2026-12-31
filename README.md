@@ -40,7 +40,7 @@ Each app is what its framework's own tool creates with its default answers: `cre
 
 - The agent instructions some of the tools add are left out. The Next.js apps keep their `AGENTS.md`, because `next dev` writes it again on every start.
 
-- The Express API's dependencies are raised to their current versions, since `express-generator` still writes Express 4.16, and it gets a `dev` script that restarts it when a file changes.
+- The Express API is created with `--no-view`, so it has no view engine, and its index route answers with JSON instead of rendering a view. Its dependencies are raised to their current versions, since `express-generator` still writes Express 4.16, and it gets a `dev` script that restarts it when a file changes.
 - The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
 - The library is named `lib`, without the placeholder author and links `create-tsdown` writes, nor its release scripts.
 - The Express API prints `Listening on` with `console.log` instead of the `debug` package, and its `axle.toml` waits for that line, so `axle run dev` knows when it's ready.
