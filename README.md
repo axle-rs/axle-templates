@@ -34,6 +34,32 @@ pnpm create axle
 | `library`       | Library    | A TypeScript package built with tsdown and tested with Vitest                                        |
 | `empty`         | Empty      | Just the workspace, ready for your own packages                                                      |
 
+## Running it locally
+
+You need Node.js 26 or newer, a package manager such as pnpm, and Axle. `AXLE_TEMPLATES` makes `axle create` read a folder in place of this repository, so clone it and name that folder. In PowerShell:
+
+```powershell
+git clone https://github.com/axle-rs/axle-templates
+$env:AXLE_TEMPLATES = "$PWD\axle-templates"
+axle create try-it --template next --pm pnpm
+```
+
+In a Linux or macOS shell:
+
+```sh
+git clone https://github.com/axle-rs/axle-templates
+AXLE_TEMPLATES="$PWD/axle-templates" axle create try-it --template next --pm pnpm
+```
+
+Then start the new monorepo:
+
+```sh
+cd try-it
+pnpm dev
+```
+
+To try the templates with an Axle you built yourself, run `cargo build --release --package axle-cli` in a checkout of [Axle](https://github.com/axle-rs/axle) and use its `target/release/axle` in place of `axle`.
+
 ## How a template is made
 
 Each app is what its framework's own tool creates with its default answers: `create-next-app`, `create-vite`, `create-vue`, `create-nuxt`, the Angular CLI, `sv create`, `create-astro`, `create-react-router`, `express-generator`, the Nest CLI, `create-expo-app` and `create-tsdown`. They're left as those tools wrote them, with these exceptions:
@@ -66,11 +92,7 @@ Around the apps, each template adds only the workspace:
 1. Create the app with its framework's tool, under `apps/` or `packages/` in a new folder named after the template, without installing anything.
 2. Add the workspace files and the config packages, following another template, and point the app's config files at the config packages.
 3. List it in `templates.json`, in the table above and under the npm `directories` in `.github/dependabot.yml`.
-4. Try it with a local folder in place of this repository, for each package manager:
-
-    ```sh
-    AXLE_TEMPLATES=path/to/axle-templates axle create try-it --template <name> --pm pnpm
-    ```
+4. Try it with each package manager, as in [Running it locally](#running-it-locally).
 
 The **Test** workflow creates every template with every package manager, and with pnpm for the other linters and formatters, then runs its tasks twice, checking every task of the second run comes from the cache.
 
