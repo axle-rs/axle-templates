@@ -1,4 +1,4 @@
-# lib
+# {{name}}
 
 A TypeScript library, bundled with tsdown and tested with Vitest.
 
@@ -6,5 +6,5 @@ A TypeScript library, bundled with tsdown and tested with Vitest.
 
 Run these from the repository's root:
 
-- Run the unit tests: `axle run test --filter lib`
-- Build the library: `axle run build --filter lib`
+- Run the unit tests: `{{axle}} run test --filter {{name}}`
+- Build the library: `{{axle}} run build --filter {{name}}`

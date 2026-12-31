@@ -46,7 +46,7 @@ npm run build
 
 ### Docker Deployment
 
-Add the Docker plugin with `axle add docker`, then write a Dockerfile that builds the app from the monorepo with `axle generate docker:dockerfile --set package=web`.
+Add the Docker plugin with `{{axle}} add docker`, then write a Dockerfile that builds the app from the monorepo with `{{axle}} generate docker:dockerfile --set package={{name}}`.
 
 ### DIY Deployment
 

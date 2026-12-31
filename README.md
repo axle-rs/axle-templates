@@ -48,14 +48,14 @@ Each app is what its framework's own tool creates with its default answers: `cre
 - In `react-express`, the React app shows a message it fetches from the API, and the template's `axle.toml` serves both apps from one address with the dev proxy.
 - The NestJS API leaves out `@nestjs/observe`, `@nestjs/mau` and the `deploy` script, which belong to hosted services that need an account.
 - Scripts share names across templates: `dev` serves an app, `typecheck` checks types and `test` runs the tests, so `axle run typecheck` covers every app that has it.
-- Every version is pinned exactly, at the latest one that works with the others, so a new monorepo starts from what was tested here. TypeScript is held at 6.0, the newest version typescript-eslint supports, and the Expo app keeps the versions its SDK asks for. Dependabot raises the others in weekly pull requests; those held packages are raised by hand.
+- Every version is pinned exactly, at the latest one that works with the others, so a new monorepo starts from what was tested here. TypeScript is held at 6.0, the newest version typescript-eslint supports, and the Expo app keeps the versions its SDK asks for. Dependabot raises the others in weekly pull requests, once a version is a week old, since some package managers refuse newer ones; those held packages are raised by hand.
 
 Around the apps, each template adds only the workspace:
 
 - `package.json`, whose scripts run each task through Axle
 - `pnpm-workspace.yaml`, which `axle create` turns into the `workspaces` field for npm, Yarn, Bun, nub and aube
 - config packages in `packages/` with the TypeScript and lint settings the projects extend, and each app's small config files that extend them; `axle create` keeps the ones for the linter and formatter you choose
-- `.gitignore` and a `README.md`, in which `axle create` fills in the name and the package manager's commands
+- `.gitignore` and a `README.md`; in it and in the README of each app and package, `axle create` fills in `{{name}}`, `{{manager}}`, `{{run}}` and `{{axle}}`: the name, the package manager and the commands it runs scripts and Axle with
 
 `axle create` writes `axle.toml` itself, with the plugins `templates.json` lists.
 
@@ -72,7 +72,7 @@ Around the apps, each template adds only the workspace:
     AXLE_TEMPLATES=path/to/axle-templates axle create try-it --template <name> --pm pnpm
     ```
 
-The **Test** workflow creates every template with every package manager, then runs its tasks twice, checking the second run comes from the cache.
+The **Test** workflow creates every template with every package manager, and with pnpm for the other linters and formatters, then runs its tasks twice, checking every task of the second run comes from the cache.
 
 ## Contributing
 
