@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
     template:
-        name: ${{ matrix.template }} with ${{ matrix.manager }}
+        name: ${{ matrix.template }} with ${{ matrix.setup.manager }} ${{ matrix.setup.tools }}
         runs-on: ubuntu-latest
         timeout-minutes: 30
         strategy:
@@ -35,7 +35,21 @@ jobs:
                     - expo
                     - library
                     - empty
-                manager: [pnpm, npm, yarn, bun, nub, aube]
+                setup:
+                    - manager: pnpm
+                    - manager: npm
+                    - manager: yarn
+                    - manager: bun
+                    - manager: nub
+                    - manager: aube
+                    - manager: pnpm
+                      tools: --linter oxlint --formatter oxfmt
+                    - manager: pnpm
+                      tools: --linter eslint --formatter none
+                    - manager: pnpm
+                      tools: --linter biome
+                    - manager: pnpm
+                      tools: --linter none --formatter none
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -47,31 +61,32 @@ jobs:
               with:
                   version: 12.31.0
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              if: matrix.manager == 'bun'
+              if: matrix.setup.manager == 'bun'
               with:
                   bun-version: 1.4.5
-            - if: matrix.manager == 'yarn'
+            - if: matrix.setup.manager == 'yarn'
               run: npm install --global @yarnpkg/cli-dist@4.19.0
-            - if: matrix.manager == 'nub'
+            - if: matrix.setup.manager == 'nub'
               run: npm install --global @nubjs/nub@0.11.4
-            - if: matrix.manager == 'aube'
+            - if: matrix.setup.manager == 'aube'
               run: npm install --global --ignore-scripts=false @endevco/aube@2.11.3
             - name: Create
               working-directory: ${{ runner.temp }}
               env:
                   AXLE_TEMPLATES: ${{ github.workspace }}
-              run: npx --yes @axle-rs/axle@latest create app --template ${{ matrix.template }} --pm ${{ matrix.manager }} --no-git --yes
+              run: npx --yes @axle-rs/axle@latest create app --template ${{ matrix.template }} --pm ${{ matrix.setup.manager }} ${{ matrix.setup.tools }} --no-git --yes
             - name: Check that editors find the schema
               working-directory: ${{ runner.temp }}/app
               run: head -n 1 axle.toml | grep '^#:schema '
             - name: Run every task twice
               working-directory: ${{ runner.temp }}/app
+              shell: bash
               run: |
                   tasks=$(node -p "Object.entries(require('./package.json').scripts ?? {}).filter(([name]) => name !== 'dev').map(([, script]) => script.replace('axle run ', '')).join(' ')")
                   if [ -z "$tasks" ]; then exit 0; fi
                   npx --no axle run $tasks --ui stream
-                  npx --no axle run $tasks --ui stream | tee again.txt
-                  grep -q "from the cache" again.txt
+                  npx --no axle run $tasks --ui stream | tee "$RUNNER_TEMP/again.txt"
+                  grep -Eq "1 task passed in [^,]*, 1 from the cache|, all [0-9]+ from the cache" "$RUNNER_TEMP/again.txt"
 
     passed:
         name: CI passed

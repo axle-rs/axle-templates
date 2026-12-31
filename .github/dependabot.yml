@@ -26,6 +26,8 @@ updates:
           - /vue
       schedule:
           interval: weekly
+      cooldown:
+          default-days: 7
       ignore:
           - dependency-name: typescript
       groups:
@@ -36,6 +38,8 @@ updates:
       directory: /expo
       schedule:
           interval: weekly
+      cooldown:
+          default-days: 7
       ignore:
           - dependency-name: typescript
           - dependency-name: 'expo*'
