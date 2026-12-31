@@ -10,7 +10,7 @@
     <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License"></a>
 </p>
 
-The templates [`axle create`](https://axlers.dev/docs/reference/create/) and `pnpm create axle` start new monorepos from.
+Each template is a workspace with apps and the lint, format and TypeScript settings they share, cached by Axle from the first build. [`axle create`](https://axlers.dev/docs/reference/create/), behind `pnpm create axle`, asks which one you want:
 
 ```sh
 pnpm create axle
@@ -46,15 +46,15 @@ Each app is what its framework's own tool creates with its default answers: `cre
 - The Express API prints `Listening on` with `console.log` instead of the `debug` package, and its `axle.toml` waits for that line, so `axle run dev` knows when it's ready.
 - The React apps on Vite get Vitest and a first test, which `create-vite` leaves out.
 - In `react-express`, the React app shows a message it fetches from the API, and the template's `axle.toml` serves both apps from one address with the dev proxy.
-- The NestJS API leaves out `@nestjs/observe`, a hosted service that needs an account.
+- The NestJS API leaves out `@nestjs/observe`, `@nestjs/mau` and the `deploy` script, which belong to hosted services that need an account.
 - Scripts share names across templates: `dev` serves an app, `typecheck` checks types and `test` runs the tests, so `axle run typecheck` covers every app that has it.
-- TypeScript is held at 6.0, the newest version typescript-eslint supports.
+- Every version is pinned exactly, at the latest one that works with the others, so a new monorepo starts from what was tested here. TypeScript is held at 6.0, the newest version typescript-eslint supports, and the Expo app keeps the versions its SDK asks for. Dependabot raises the others in weekly pull requests; those held packages are raised by hand.
 
 Around the apps, each template adds only the workspace:
 
 - `package.json`, whose scripts run each task through Axle
 - `pnpm-workspace.yaml`, which `axle create` turns into the `workspaces` field for npm, Yarn, Bun, nub and aube
-- config packages in `packages/` with the TypeScript and lint settings every project extends, and each app's small config files that extend them; `axle create` keeps the ones for the linter and formatter you choose
+- config packages in `packages/` with the TypeScript and lint settings the projects extend, and each app's small config files that extend them; `axle create` keeps the ones for the linter and formatter you choose
 - `.gitignore` and a `README.md`, in which `axle create` fills in the name and the package manager's commands
 
 `axle create` writes `axle.toml` itself, with the plugins `templates.json` lists.
@@ -65,7 +65,7 @@ Around the apps, each template adds only the workspace:
 
 1. Create the app with its framework's tool, under `apps/` or `packages/` in a new folder named after the template, without installing anything.
 2. Add the workspace files and the config packages, following another template, and point the app's config files at the config packages.
-3. List it in `templates.json` and in the table above.
+3. List it in `templates.json`, in the table above and under the npm `directories` in `.github/dependabot.yml`.
 4. Try it with a local folder in place of this repository, for each package manager:
 
     ```sh
