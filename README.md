@@ -78,6 +78,8 @@ Each app is what its framework's own tool creates with its default answers: `cre
 - The agent instructions some of the tools add are left out. The Next.js apps keep their `AGENTS.md`, because `next dev` writes it again on every start.
 
 - The Express API is created with `--no-view`, so it has no view engine, and its index route answers with JSON instead of rendering a view. Its dependencies are raised to their current versions, since `express-generator` still writes Express 4.16, and it gets a `dev` script that restarts it when a file changes.
+- The Angular app gets a `dev` script that runs `ng serve`, and the NestJS API one that runs the same command as its `start:dev`.
+- The Vue app doesn't recommend the ESLint and Oxc editor extensions, since you choose the linter.
 - The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
 - The library is named `lib`, without the placeholder author and links `create-tsdown` writes, nor its release scripts.
 - The Express API prints `Listening on` with `console.log` instead of the `debug` package, and its `axle.toml` waits for that line, so `axle run dev` knows when it's ready.
@@ -96,7 +98,7 @@ Around the apps, each template adds only the workspace:
 
 `axle create` writes `axle.toml` itself, with the plugins `templates.json` lists.
 
-`templates.json` lists the templates in the order `axle create` offers them, with the official Axle plugins each one gets. The [templates page](https://axlers.dev/docs/getting-started/templates/) describes them for people using them.
+`templates.json` lists the templates, with the official Axle plugins each one gets. `axle create` asks for the kind first, in a fixed order that starts with Empty, and then offers the templates of that kind in the order `templates.json` has them. The [templates page](https://axlers.dev/docs/getting-started/templates/) describes them for people using them.
 
 ## Adding a template
 
@@ -105,7 +107,7 @@ Around the apps, each template adds only the workspace:
 3. List it in `templates.json`, in the table above and under the npm `directories` in `.github/dependabot.yml`.
 4. Try it with each package manager, as in [Running it locally](#running-it-locally).
 
-The **Test** workflow creates every template with every package manager, and with pnpm for the other linters and formatters, then runs its tasks twice, checking every task of the second run comes from the cache.
+The **Test** workflow builds the newest Axle and its plugins and serves them as above. With them it creates every template with every package manager, and with pnpm for the other linters and formatters, then runs its tasks twice, checking every task of the second run comes from the cache.
 
 ## Contributing
 

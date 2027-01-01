@@ -12,7 +12,34 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    axle:
+        name: Build Axle and its plugins
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: axle-rs/axle
+                  persist-credentials: false
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .node-version
+                  cache: pnpm
+            - run: rustup show
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+            - run: pnpm install --frozen-lockfile
+            - run: node --input-type=module --eval "import { build, pluginPackages } from './scripts/registry.ts'; build(pluginPackages())"
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: axle
+                  path: |
+                      scripts/*.ts
+                      target/registry/*.tgz
+                  if-no-files-found: error
+
     template:
+        needs: [axle]
         name: ${{ matrix.template }} with ${{ matrix.setup.manager }} ${{ matrix.setup.tools }}
         runs-on: ubuntu-latest
         timeout-minutes: 30
@@ -70,6 +97,34 @@ jobs:
               run: npm install --global @nubjs/nub@0.11.4
             - if: matrix.setup.manager == 'aube'
               run: npm install --global --ignore-scripts=false @endevco/aube@2.11.3
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: axle
+                  path: ${{ runner.temp }}/axle
+            - name: Serve Axle and its plugins
+              working-directory: ${{ runner.temp }}/axle
+              env:
+                  REGISTRY: http://localhost:4873
+              run: |
+                  node --input-type=module --eval "import { readPackages, registry } from './scripts/registry.ts'; registry(readPackages('target/registry')).listen(4873, 'localhost')" > "$RUNNER_TEMP/registry.txt" 2>&1 &
+                  curl --silent --fail --retry 20 --retry-connrefused --retry-delay 1 --output /dev/null "$REGISTRY/@axle-rs/axle"
+                  echo "registry=$REGISTRY/" >> ~/.npmrc
+                  {
+                      echo "npm_config_registry=$REGISTRY"
+                      echo "pnpm_config_registry=$REGISTRY"
+                      echo "BUN_CONFIG_REGISTRY=$REGISTRY"
+                      echo "YARN_NPM_REGISTRY_SERVER=$REGISTRY"
+                      echo "YARN_UNSAFE_HTTP_WHITELIST=localhost"
+                  } >> "$GITHUB_ENV"
+            - name: Check that every root script has a task without plugins
+              run: |
+                  node --eval "
+                  const { globSync, readFileSync } = require('node:fs')
+                  const scripts = (file) => Object.keys(JSON.parse(readFileSync(file, 'utf8')).scripts ?? {})
+                  const own = globSync('${{ matrix.template }}/{apps,packages}/*/package.json').flatMap(scripts)
+                  const missing = scripts('${{ matrix.template }}/package.json').filter((name) => !own.includes(name))
+                  if (missing.length > 0) throw new Error('No app or package has the script ' + missing.join(', '))
+                  "
             - name: Create
               working-directory: ${{ runner.temp }}
               env:
@@ -91,7 +146,7 @@ jobs:
     passed:
         name: CI passed
         if: always()
-        needs: [template]
+        needs: [axle, template]
         runs-on: ubuntu-latest
         timeout-minutes: 5
         steps:
