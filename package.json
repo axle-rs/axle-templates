@@ -1,0 +1,8 @@
+{
+    "name": "axle-templates",
+    "private": true,
+    "license": "MIT OR Apache-2.0",
+    "scripts": {
+        "clean": "git clean -fdX"
+    }
+}

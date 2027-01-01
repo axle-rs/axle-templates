@@ -60,6 +60,8 @@ pnpm dev
 
 To try the templates with an Axle you built yourself, run `cargo build --release --package axle-cli` in a checkout of [Axle](https://github.com/axle-rs/axle) and use its `target/release/axle` in place of `axle`.
 
+`pnpm clean` in this repository deletes what running a template inside it left behind, such as `node_modules` and caches.
+
 ## How a template is made
 
 Each app is what its framework's own tool creates with its default answers: `create-next-app`, `create-vite`, `create-vue`, `create-nuxt`, the Angular CLI, `sv create`, `create-astro`, `create-react-router`, `express-generator`, the Nest CLI, `create-expo-app` and `create-tsdown`. They're left as those tools wrote them, with these exceptions:
