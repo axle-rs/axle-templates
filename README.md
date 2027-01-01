@@ -36,19 +36,30 @@ pnpm create axle
 
 ## Running it locally
 
-You need Node.js 26 or newer, a package manager such as pnpm, and Axle. `AXLE_TEMPLATES` makes `axle create` read a folder in place of this repository, so clone it and name that folder. In PowerShell:
-
-```powershell
-git clone https://github.com/axle-rs/axle-templates
-$env:AXLE_TEMPLATES = "$PWD\axle-templates"
-axle create try-it --template next --pm pnpm
-```
-
-In a Linux or macOS shell:
+The templates are tried with the Axle in a checkout beside this one, so they always match its newest code. You need Node.js 26 or newer, pnpm and Rust; on Windows, Rust also needs the Visual Studio C++ Build Tools. Clone both, and build Axle and its plugins and serve them from a local npm registry:
 
 ```sh
+git clone https://github.com/axle-rs/axle
 git clone https://github.com/axle-rs/axle-templates
-AXLE_TEMPLATES="$PWD/axle-templates" axle create try-it --template next --pm pnpm
+cd axle
+pnpm bootstrap
+pnpm registry
+```
+
+Leave it running. In another terminal, in the folder that holds both, make `axle create` read the templates from your folder and install from that registry. In PowerShell:
+
+```powershell
+$env:npm_config_registry = $env:pnpm_config_registry = 'http://localhost:4873'
+$env:AXLE_TEMPLATES = "$PWD\axle-templates"
+axle\target\release\axle.exe create try-it --template next --pm pnpm
+```
+
+In a Linux, macOS or Git Bash shell:
+
+```sh
+export npm_config_registry=http://localhost:4873 pnpm_config_registry=http://localhost:4873
+export AXLE_TEMPLATES="$PWD/axle-templates"
+axle/target/release/axle create try-it --template next --pm pnpm
 ```
 
 Then start the new monorepo:
@@ -57,8 +68,6 @@ Then start the new monorepo:
 cd try-it
 pnpm dev
 ```
-
-To try the templates with an Axle you built yourself, run `cargo build --release --package axle-cli` in a checkout of [Axle](https://github.com/axle-rs/axle) and use its `target/release/axle` in place of `axle`.
 
 `pnpm clean` in this repository deletes what running a template inside it left behind, such as `node_modules` and caches.
 
