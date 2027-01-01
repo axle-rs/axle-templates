@@ -3,6 +3,6 @@
     "private": true,
     "license": "MIT OR Apache-2.0",
     "scripts": {
-        "clean": "git clean -fdX"
+        "clean": "git -c core.longpaths=true clean -fdX -- ."
     }
 }
