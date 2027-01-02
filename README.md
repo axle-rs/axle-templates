@@ -81,6 +81,9 @@ Each app is what its framework's own tool creates with its default answers: `cre
 - The Angular app gets a `dev` script that runs `ng serve`, and the NestJS API one that runs the same command as its `start:dev`.
 - The Vue app doesn't recommend the ESLint and Oxc editor extensions, since you choose the linter.
 - The test scripts of the Vue, Angular and library apps run the tests once instead of watching, so Axle can cache them.
+- The Expo app leaves out the `reset-project` script, which only empties the starter.
+- The Astro app's config is `astro.config.ts`, so its types are checked like the rest.
+- The comments the tools write into code are left out.
 - The library is named `lib`, without the placeholder author and links `create-tsdown` writes, nor its release scripts.
 - The Express API prints `Listening on` with `console.log` instead of the `debug` package, and its `axle.toml` waits for that line, so `axle run dev` knows when it's ready.
 - The React apps on Vite get Vitest and a first test, which `create-vite` leaves out.
